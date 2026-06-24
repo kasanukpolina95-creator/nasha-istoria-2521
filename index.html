@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша история ❤ Ванечка</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fcf0ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 80% 70%, rgba(255, 182, 193, 0.1) 0%, transparent 50%);
+        }
+
+        .book-wrapper {
+            background: #ffffff;
+            max-width: 880px;
+            width: 100%;
+            border-radius: 40px;
+            padding: 45px 45px 35px;
+            box-shadow: 
+                0 30px 80px rgba(210, 150, 140, 0.2),
+                0 10px 30px rgba(210, 150, 140, 0.1);
+            border: 1px solid rgba(255, 220, 210, 0.6);
+            position: relative;
+        }
+
+        .book-wrapper::before {
+            content: '🌸';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            font-size: 30px;
+            opacity: 0.6;
+        }
+
+        .book-wrapper::after {
+            content: '🌸';
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            font-size: 30px;
+            opacity: 0.6;
+        }
+
+        .book-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f5e4de;
+            padding-bottom: 18px;
+            position: relative;
+        }
+
+        .book-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 2.5rem;
+            color: #5a3f3a;
+            letter-spacing: 3px;
+        }
+
+        .book-header h1 .heart-icon {
+            color: #e8838a;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .book-header .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #c4a09a;
+            font-size: 1.1rem;
+            margin-top: -5px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .pages-container {
+            position: relative;
+            min-height: 520px;
+            background: #fdf8f6;
+            border-radius: 24px;
+            padding: 35px 35px 25px;
+            box-shadow: inset 0 2px 12px rgba(200, 160, 150, 0.08);
+            border: 1px solid #f5e8e3;
+            margin-bottom: 22px;
+        }
+
+        .page {
+            display: none;
+            animation: fadePage 0.5s ease;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 460px;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadePage {
+            0% { opacity: 0.3; transform: translateX(12px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .page-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #4a3833;
+            padding: 5px 5px 20px;
+        }
+
+        .page-content p {
+            margin-bottom: 1.1rem;
+            text-indent: 2em;
+        }
+
+        .page-content p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .page-content .big-heart {
+            color: #e8838a;
+            font-size: 1.2rem;
+        }
+
+        .page-content .highlight-pink {
+            background: linear-gradient(120deg, #fce4de 0%, #fce4de 40%, transparent 80%);
+            padding: 0 6px;
+            font-style: italic;
+        }
+
+        .page-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: #d4b8b0;
+            text-align: center;
+            border-top: 1px solid #f0e0da;
+            padding-top: 15px;
+            margin-top: 8px;
+            letter-spacing: 4px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #ffffff;
+            border: 1.5px solid #f0ddd6;
+            color: #5a3f3a;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(200, 160, 150, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #fdf3ef;
+            border-color: #dbb8ae;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(210, 150, 140, 0.15);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0px) scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-primary {
+            background: #f5e4de;
+            border-color: #e8cec4;
+            color: #4a322d;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #f0dad2;
+            border-color: #dbb8ae;
+        }
+
+        .progress-area {
+            flex: 1;
+            min-width: 130px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 5px;
+            background: #f0e0da;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #e8cec4, #dbb8ae);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: #c4a09a;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .footer-hearts {
+            text-align: center;
+            margin-top: 15px;
+            color: #e8cec4;
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 600px) {
+            .book-wrapper {
+                padding: 20px 16px 25px;
+                border-radius: 28px;
+            }
+            .book-wrapper::before,
+            .book-wrapper::after {
+                display: none;
+            }
+            .book-header h1 {
+                font-size: 1.8rem;
+            }
+            .page-content {
+                font-size: 0.95rem;
+                line-height: 1.8;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .nav-buttons {
+                justify-content: center;
+            }
+            .btn {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+            .progress-area {
+                justify-content: center;
+            }
+            .pages-container {
+                padding: 20px 18px 18px;
+                min-height: 420px;
+            }
+            .page {
+                min-height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-wrapper">
+        <div class="book-header">
+            <h1>✨ Наша <span class="heart-icon">❤</span> история</h1>
+            <div class="subtitle">Книга, написанная с любовью <span style="color:#e8838a;">❤</span></div>
+        </div>
+
+        <div class="pages-container" id="bookPages">
+
+            <!-- СТРАНИЦА 1 -->
+            <div class="page active" data-page="0">
+                <div class="page-content">
+                    <p><span class="big-heart">❤</span> Началось всё 15 августа 2025 года. Это был обычный тёплый августовский день, такой тёплый и уютный. Помню, как пахло летом, как солнце медленно садилось за горизонт, раскрашивая небо в розовый и золотой цвета. Я гуляла на улице, ни о чём не подозревая, и даже не представляла, что этот день станет самым важным днём в моей жизни.</p>
+                    <p>Моя подруга написала мне и сказала: «Слушай, я хочу познакомить тебя с одним мальчиком. Он очень хороший, добрый, умный, это друг моего парня. Я уверена, что вы понравитесь друг другу». Я сначала не восприняла это серьёзно. У меня уже был не самый приятный опыт в общении с мужским полом, и я вообще не хотела ни с кем знакомиться. Мне казалось, что все парни одинаковые, и я не хочу снова разочаровываться.</p>
+                    <p>Но подруга была настойчивой. Она говорила: «Просто попробуй, если не понравится — никто тебя не заставляет. Ты ничего не теряешь». И я согласилась. Она скинула мне его Instagram, и я, немного поколебавшись, написала простое сообщение: «Привет, не против познакомиться?»</p>
+                    <p>Я даже представить не могла тогда, что это простое сообщение станет началом всей моей новой жизни. Сейчас, оглядываясь назад, я понимаю, что это была не случайность. Это была судьба. Настоящая, большая любовь, которая ждала меня все эти годы.</p>
+                </div>
+                <div class="page-number">— 1 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 2 -->
+            <div class="page" data-page="1">
+                <div class="page-content">
+                    <p>Он ответил мне только 16 августа. Я помню, как долго я ждала этого ответа. Я заглядывала в телефон каждые пять минут, прислушивалась к каждому уведомлению. Сердце билось быстрее, когда я слышала звук сообщения. И когда наконец пришло уведомление от него, у меня внутри всё перевернулось.</p>
+                    <p>Мы начали переписываться. И это было что-то невероятное. Мы говорили обо всём на свете — о музыке, о жизни, о хобби, о том, что нам нравится и что не нравится. И я чувствовала, что мы очень похожи. У нас были одинаковые интересы, одинаковое чувство юмора, мы смотрели на мир одинаково.</p>
+                    <p>С каждым днём я ждала его сообщений всё больше и больше. Я просыпалась утром и сразу брала телефон, чтобы увидеть, написал ли он. И он писал. Каждое утро. Это стало моей маленькой традицией, моим ритуалом, без которого я уже не могла представить своё утро.</p>
+                    <p>Я не могла поверить, что такой человек существует на самом деле. Он был слишком хорош, слишком идеален. Я думала, что это просто сон, что я скоро проснусь. Но это был не сон. Это была реальность. Самая лучшая реальность в моей жизни.</p>
+                </div>
+                <div class="page-number">— 2 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 3 -->
+            <div class="page" data-page="2">
+                <div class="page-content">
+                    <p>В конце августа я поехала на ночёвку к своей подруге. Мы решили что будет хорошей идеей пойти погулять всем вместе и думали, что это будет отличная идея. Тогда в городе как раз был какой-то праздник, и это был отличный повод встретиться.</p>
+                    <p>Я очень сильно волновалась перед этой встречей. Я переживала, понравлюсь ли я ему. Вдруг я не такая, какой он меня представлял по переписке? Вдруг я ему не понравлюсь вживую? Эти мысли крутились у меня в голове весь день. Я не могла найти себе места, постоянно смотрела в зеркало, поправляла волосы.</p>
+                    <p>Мы пришли в центр города. На улице начался дождь, и мы спрятались от него на пункте выдачи Озон. Смешно, правда? Наша первая встреча произошла в таком обычном месте. Но это было идеально. Мы сидели в помещении с подругой и говорили обо всем на свете.</p>
+                    <p>Потом пришли они — парень моей подруги и он. Я увидела его впервые. Он шёл по улице со стаканчиком мороженого в рукаих, улыбался, и я поняла, что в этот момент моя жизнь разделилась на «до» и «после». Внутри меня всё перевернулось.</p>
+                </div>
+                <div class="page-number">— 3 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 4 -->
+            <div class="page" data-page="3">
+                <div class="page-content">
+                    <p>Было очень неловко в тот первый вечер. Мы стояли, не знали, о чём говорить, куда смотреть. Но в этой неловкости была своя магия. Мы разговаривали, смеялись, шутили. И я чувствовала себя так легко, так свободно, как будто знала его всю жизнь.</p>
+                    <p>Я смотрела на него и понимала — это моя копия. У нас было столько общих тем, столько общих мыслей. Мы думали одинаково, чувствовали одинаково. Это было так странно и так правильно одновременно. Я будто встретила себя, но в другом теле.</p>
+                    <p>Я навсегда запомню его взгляд в тот вечер. Он смотрел на меня так, будто я была самым ценным сокровищем в мире. Он изучал каждое моё движение, каждую улыбку, каждое слово. И я тоже не могла отвести от него глаз. Я ловила его взгляды на себе, и внутри меня разливалось такое тепло, такое чувство защищённости и счастья.</p>
+                    <p>Тот вечер я запомню навсегда. Эти первые эмоции, эти бабочки в животе, это чувство, что я наконец нашла своего человека. Я поняла, что это оно. То самое чувство, о котором пишут в книгах и снимают фильмы.</p>
+                </div>
+                <div class="page-number">— 4 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 5 -->
+            <div class="page" data-page="4">
+                <div class="page-content">
+                    <p>Через несколько дней я сама приехала в Новогрудок. Я набралась смелости и предложила ему погулять вдвоём. Без подруг, без друзей — только я и он. Сердце билось быстрее, когда я набирала это сообщение. Я боялась, что он откажется, что ему будет неинтересно.</p>
+                    <p>Но он согласился. Мы встретились. Это было волнительно. Очень волнительно. Я не знала, о чём мы будем говорить, как себя вести. Но когда мы встретились, всё прошло само собой. Мы гуляли по городу, разговаривали, смеялись. Я забыла обо всех своих страхах.</p>
+                    <p>Я чувствовала себя рядом с ним так спокойно, так уютно. Как будто я была дома. Как будто я знала его всю жизнь. С ним я чувствовала себя в полной безопасности. Я могла быть собой, не притворяться, не играть роль.</p>
+                    <p>В тот день я окончательно поняла: это мой человек. И я хочу быть с ним. Я поняла это не головой, а сердцем. Всем своим существом.</p>
+                </div>
+                <div class="page-number">— 5 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 6 -->
+            <div class="page" data-page="5">
+                <div class="page-content">
+                    <p>В сентябре мы решили попробовать быть вместе. Это была наша первая попытка отношений. Мы начали встречаться, и я была счастлива. Но внутри меня сидел страх. Огромный, всепоглощающий страх.</p>
+                    <p>Я боялась слова «отношения». Я боялась, что не справлюсь, что не смогу любить его так сильно, как он любит меня. Я боялась разочаровать его, обидеть его, сделать ему больно. Я боялась, что он увидит мои недостатки и уйдёт.</p>
+                    <p>Я несколько дней думала, мучилась, переживала. Я не спала ночами, постоянно прокручивала в голове разные сценарии. И в итоге приняла решение — расстаться. Мне казалось, что так будет лучше. Что я спасу его от себя, от своих страхов и неуверенности.</p>
+                    <p>Это было очень тяжело. Сказать ему это. Но я сказала. И мы расстались. Я думала, что мне станет легче. Что я сделала правильный выбор. Но на самом деле стало только хуже.</p>
+                </div>
+                <div class="page-number">— 6 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 7 -->
+            <div class="page" data-page="6">
+                <div class="page-content">
+                    <p>Прошло всего два-три дня. И я не могла найти себе места. Я ходила по комнате, смотрела в потолок, пыталась отвлечься, включить фильм, залипнуть в телефонре. Ничего не помогало. Я думала только о нём.</p>
+                    <p>Я скучала по нему безумно. По его голосу, по его сообщениям по утрам, по его шуткам, по его поддержке. Мне не хватало его присутствия. Я поняла, что без него моя жизнь стала пустой и серой. Все краски исчезли.</p>
+                    <p>Я не спала ночами. Я думала о нём постоянно. Вспоминала нашу первую встречу, наши прогулки, наши разговоры. И я поняла одну вещь: я совершила огромную ошибку. Самую большую ошибку в своей жизни.</p>
+                    <p>Я взяла телефон и написала ему. У меня тряслись руки, когда я отправляла сообщение. Я боялась, что он обижен, что он не захочет меня больше видеть, что я потеряла его навсегда. Но он ответил. И он ждал меня.</p>
+                </div>
+                <div class="page-number">— 7 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 8 -->
+            <div class="page" data-page="7">
+                <div class="page-content">
+                    <p>Он сказал: «Я ждал, когда ты напишешь. Я знал, что ты вернёшься». И эти слова растопили моё сердце. Он не держал на меня обиду. Он понял меня. Понял мои страхи, мои переживания, мою неуверенность.</p>
+                    <p>Мы снова начали общаться. Я объяснила ему, что просто боюсь. Боюсь быть взрослой, боюсь брать на себя ответственность, боюсь, что не справлюсь, боюсь, что он разочаруется во мне. И он сказал: «Не бойся, я буду рядом. Мы справимся вместе.».</p>
+                    <p>Мы остались друзьями. Продолжали общаться, видеться, поддерживать друг друга. Но в воздухе висело что-то большее. Искра между нами не погасла — она разгоралась всё сильнее и сильнее с каждым днём.</p>
+                    <p>Я поняла, что не могу жить без него. Что он стал частью меня. Моей душой, моим сердцем, моим воздухом.</p>
+                </div>
+                <div class="page-number">— 8 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 9 -->
+            <div class="page" data-page="8">
+                <div class="page-content">
+                    <p>А потом наступило 5 октября. Этот день навсегда останется в моей памяти как день, когда я перестала бояться. Мы переписывались и сели разговорились на тему нашей прошлой попытки отношений. Я рассказала ему всё. Всё, что чувствую. Все свои страхи. Все свои сомнения.</p>
+                    <p>Он слушал меня очень внимательно. Он не перебивал, не осуждал. Он просто внимательно слушал и понял мои переживания. И в тот момент я поняла: с этим человеком я хочу построить свою жизнь. Я хочу просыпаться рядом с ним каждое утро. Я хочу делить с ним все радости и все трудности.</p>
+                    <p>Я сказала ему: «Что обсудив это все, я поняла что бояться нечего и можно попробовать еще раз». И он был в шоке и сначала не понял серьезно ли я это говорю. Он был безумно рад этому началу также как и я.</p>
+                    <p>С этого дня началась наша настоящая история. 5 октября 2025 года. День, когда я перестала бояться и просто доверилась своей любви.</p>
+                </div>
+                <div class="page-number">— 9 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 10 -->
+            <div class="page" data-page="9">
+                <div class="page-content">
+                    <p>Сейчас мы вместе уже почти 9 месяцев. И за это время мне не было так хорошо никогда. Рядом с ним я чувствую себя самой счастливой девушкой на свете.</p>
+                    <p>Он дарит мне чувство безопасности, которого мне так не хватало всю жизнь. Он заботится обо мне, поддерживает меня, любит меня. С ним я становлюсь маленькой девочкой, которую любят, ценят и уважают. Он делает меня лучше.</p>
+                    <p>Мы прошли через многое. Были сложные моменты, когда казалось, что мир рушится. Но мы всегда были рядом друг с другом. Поддерживали, обнимали, держали за руки и говорили друг другу: «Всё будет хорошо. Мы справимся».</p>
+                    <p>И мы справлялись. Потому что мы — команда. Мы — одно целое. Мы — любовь.</p>
+                </div>
+                <div class="page-number">— 10 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 11 -->
+            <div class="page" data-page="10">
+                <div class="page-content">
+                    <p>Я знаю, что моя семья против наших отношений. Это очень тяжело. Но я иду против них. Потому что никто не вправе решать за меня, с кем мне быть и кого мне любить.</p>
+                    <p>Я выбрала его. Я выбрала Ваню. И я буду с ним, что бы ни случилось. Кто бы что ни говорил. Я не позволю никому разрушить наше счастье.</p>
+                    <p>Для меня он — самый лучший человек в моей жизни. Самый родной. Самый любимый. Он тот, кто сделал меня счастливой. Он тот, кто показал мне, что такое настоящая любовь.</p>
+                    <p>Я верю в нас. Я верю в нашу любовь. И я знаю, что мы всё преодолеем. Вместе.</p>
+                </div>
+                <div class="page-number">— 11 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 12 -->
+            <div class="page" data-page="11">
+                <div class="page-content">
+                    <p>Каждое утро я просыпаюсь и благодарю судьбу за то, что он есть в моей жизни. За то, что мы встретились. За то, что он не сдался, когда я боялась. За то, что он ждал меня.</p>
+                    <p>Я люблю его за его глаза. В них я вижу весь мир. Я люблю его за его улыбку. Она делает мой день светлее. Я люблю его за его голос. Он успокаивает меня, когда мне плохо.</p>
+                    <p>Я люблю его за то, какой он есть. За его доброту, за его заботу, за его терпение. За то, что он всегда рядом. За то, что он никогда не бросает меня в трудную минуту.</p>
+                    <p>Я люблю его. Всем сердцем. Всей душой. Всем своим существом.</p>
+                </div>
+                <div class="page-number">— 12 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 13 -->
+            <div class="page" data-page="12">
+                <div class="page-content">
+                    <p>Я хочу прожить с ним всю жизнь. До самой старости. Я хочу встречать с ним каждый рассвет и провожать каждый закат. Я хочу, чтобы мы держались за руки и смеялись над нашими шутками, даже когда нам будет по 80 лет.</p>
+                    <p>Я хочу построить с ним дом. Настоящий дом, где будет тепло и уютно. Где будет пахнуть вкусной едой и звучать смех. Я хочу вырастить с ним детей. Самых красивых, самых умных, самых добрых.</p>
+                    <p>Я хочу стареть вместе с ним. Чтобы он всегда был рядом. Чтобы мы засыпали вместе и просыпались вместе. Чтобы каждый день был счастливым.</p>
+                    <p>Потому что с ним я счастлива. По-настоящему. Без всяких «но». Без всяких сомнений.</p>
+                </div>
+                <div class="page-number">— 13 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 14 -->
+            <div class="page" data-page="13">
+                <div class="page-content">
+                    <p>Иногда я вспоминаю тот день — 15 августа. И я улыбаюсь. Потому что тогда я даже не знала, что скоро встречу человека, который станет всем для меня. Всем миром. Всей вселенной.</p>
+                    <p>Он стал моим домом. Моей опорой. Моим счастьем. Он стал тем, без кого я уже не представляю свою жизнь. Он стал моей второй половинкой. Моей родственной душой.</p>
+                    <p>И знаешь, что самое удивительное? Это только начало. Впереди у нас ещё столько всего. Столько счастливых дней, столько воспоминаний, столько любви. Наша история только начинается.</p>
+                    <p>Я люблю тебя, Ваня. Каждый день всё сильнее и сильнее. Ты — моя жизнь. Ты — моё сердце. Ты — моя любовь.</p>
+                </div>
+                <div class="page-number">— 14 —</div>
+            </div>
+
+            <!-- СТРАНИЦА 15 -->
+            <div class="page" data-page="14">
+                <div class="page-content">
+                    <p style="text-align: center; font-size: 1.4rem; text-indent: 0;">
+                        <span class="big-heart">❤</span> Моему любимому Ванечке <span class="big-heart">❤</span>
+                    </p>
+                    <p>Спасибо тебе за то, что ты есть. За то, что ты появился в моей жизни. За то, что ты рядом. За то, что ты не сдался, когда я боялась. За то, что ты ждал меня и верил в нас.</p>
+                    <p>Спасибо за твои глаза, за твою улыбку, за твои объятия. За то, что ты делаешь меня счастливой каждый день. За то, что ты даришь мне любовь, о которой я даже не мечтала.</p>
+                    <p>Я хочу сказать тебе: ты — моя любовь навсегда. Я никогда не отпущу тебя. Ты — мой человек. Мой единственный. Мой любимый.</p>
+                    <p style="text-align: center; font-size: 1.6rem; text-indent: 0; margin-top: 20px; color: #e8838a;">
+                        ❤ Я люблю тебя ❤
+                    </p>
+                    <p style="text-align: center; font-style: italic; color: #c4a09a; text-indent: 0; font-size: 1rem; margin-top: 5px;">
+                        Твоя навсегда ❤
+                    </p>
+                </div>
+                <div class="page-number">— 15 —</div>
+            </div>
+
+        </div>
+
+        <div class="controls">
+            <div class="nav-buttons">
+                <button class="btn" id="prevPage" disabled>◀ Назад</button>
+                <button class="btn btn-primary" id="nextPage">Вперёд ▶</button>
+            </div>
+            <div class="progress-area">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressFill" style="width: 6.6%;"></div>
+                </div>
+                <span class="progress-text" id="pageCounter">1 / 15</span>
+            </div>
+        </div>
+
+        <div class="footer-hearts">
+            ❤ ❤ ❤ ❤ ❤
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const pages = document.querySelectorAll('.page');
+            const prevBtn = document.getElementById('prevPage');
+            const nextBtn = document.getElementById('nextPage');
+            const progressFill = document.getElementById('progressFill');
+            const pageCounter = document.getElementById('pageCounter');
+
+            let currentPage = 0;
+            const totalPages = pages.length;
+
+            function updateBook() {
+                pages.forEach((page, index) => {
+                    page.classList.toggle('active', index === currentPage);
+                });
+
+                prevBtn.disabled = currentPage === 0;
+                nextBtn.disabled = currentPage === totalPages - 1;
+
+                const progress = ((currentPage + 1) / totalPages) * 100;
+                progressFill.style.width = progress + '%';
+                pageCounter.textContent = `${currentPage + 1} / ${totalPages}`;
+            }
+
+            prevBtn.addEventListener('click', function() {
+                if (currentPage > 0) {
+                    currentPage--;
+                    updateBook();
+                }
+            });
+
+            nextBtn.addEventListener('click', function() {
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    updateBook();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    if (currentPage > 0) {
+                        currentPage--;
+                        updateBook();
+                    }
+                    e.preventDefault();
+                } else if (e.key === 'ArrowRight') {
+                    if (currentPage < totalPages - 1) {
+                        currentPage++;
+                        updateBook();
+                    }
+                    e.preventDefault();
+                }
+            });
+
+            updateBook();
+        })();
+    </script>
+</body>
+</html>
